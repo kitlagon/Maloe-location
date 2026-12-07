@@ -2,7 +2,14 @@
   "photoVersion": 2,
   "heroTitle": "Le lagon vous attend, pas besoin de tout apporter",
   "heroSubtitle": "Glacière, parasol, kit snorkeling ou caméra 360° étanche : choisissez vos dates et votre matériel, récupérez-le sur un créneau fixe près de la plage.",
-  "promoCodes": [],
+  "promoCodes": [
+    {
+      "code": "NOEL26",
+      "discount": 0.1,
+      "from": "",
+      "to": ""
+    }
+  ],
   "closedDates": [
     {
       "date": "2026-12-19",
