@@ -45,7 +45,7 @@ accueil:`<h2>Tableau de bord</h2><div class="cards"><div class="card"><strong>3<
 planning:`<h2>Planning</h2><div class="notice">Le calendrier sera relié aux réservations Supabase après validation de la connexion sécurisée.</div><section class="panel"><h3>Exemples d'opérations</h3><div class="item"><b>09:00 · PMT</b><span>Départ fictif</span></div><div class="item"><b>17:00 · Parasol</b><span>Retour fictif</span></div></section>`,
 locations:`<h2>Locations</h2><div class="notice">Les réservations, paiements, états des lieux et documents seront accessibles ici après connexion au serveur.</div><section class="panel"><h3>Parcours prévu</h3><div class="item">Réservation <span>→</span></div><div class="item">Départ et photos <span>→</span></div><div class="item">Retour et PDF <span>→</span></div></section>`,
 stock:`<h2>Stock et matériel</h2><div class="notice">La disponibilité devra respecter les stocks réels et le délai de 45 minutes entre retour et nouveau départ.</div><section class="panel"><h3>Familles de matériel</h3><div class="item">Palmes et masques <span>À connecter</span></div><div class="item">Glacières et parasols <span>À connecter</span></div><div class="item">Caméras et packs <span>À connecter</span></div></section>`,
-plus:`<h2>Autres fonctions</h2><section class="panel"><h3>Fonctions à développer</h3><div class="item">Statistiques <span>À venir</span></div><div class="item">Factures <span>À venir</span></div><div class="item">Notifications <span>Activation</span></div><div style="padding:12px 0"><p class="muted">Alertes souhaitées : demandes de livraison, nouvelles réservations payées, annulations et retours prévus. Les e-mails de réservation sont déjà configurés. Active ton téléphone pour recevoir les notifications automatiques en arrière-plan.</p><button type="button" onclick="window.maloeSubscribePush()" style="padding:12px;border:0;border-radius:10px;background:#0a537a;color:white;font-weight:700;margin-bottom:8px">Activer les alertes automatiques</button><button type="button" onclick="window.maloeTestNotification()" style="padding:12px;border:0;border-radius:10px;background:#0a537a;color:white;font-weight:700">Autoriser et tester les notifications Android</button><p id="maloe-notif-status" role="status" class="muted"></p></div><div class="item">Paramètres administrateur <span>À venir</span></div></section><p class="muted">Accès réservé à l'administration de Maloé Location.</p>`
+plus:`<h2>Autres fonctions</h2><section class="panel"><button type="button" onclick="window.maloePromoEditor()" style="padding:12px;width:100%;background:#0a537a;color:white;border:0;border-radius:10px">Codes promo</button></section><section class="panel"><h3>Fonctions à développer</h3><div class="item">Statistiques <span>À venir</span></div><div class="item">Factures <span>À venir</span></div><div class="item">Notifications <span>Activation</span></div><div style="padding:12px 0"><p class="muted">Alertes souhaitées : demandes de livraison, nouvelles réservations payées, annulations et retours prévus. Les e-mails de réservation sont déjà configurés. Active ton téléphone pour recevoir les notifications automatiques en arrière-plan.</p><button type="button" onclick="window.maloeSubscribePush()" style="padding:12px;border:0;border-radius:10px;background:#0a537a;color:white;font-weight:700;margin-bottom:8px">Activer les alertes automatiques</button><button type="button" onclick="window.maloeTestNotification()" style="padding:12px;border:0;border-radius:10px;background:#0a537a;color:white;font-weight:700">Autoriser et tester les notifications Android</button><p id="maloe-notif-status" role="status" class="muted"></p></div><div class="item">Paramètres administrateur <span>À venir</span></div></section><p class="muted">Accès réservé à l'administration de Maloé Location.</p>`
 };
 async function maloeTestNotification(){
  const msg=document.getElementById('maloe-notif-status');
@@ -97,6 +97,46 @@ if('serviceWorker' in navigator){
 (function(){
  const panel=document.getElementById('auth-panel'),view=document.getElementById('view'),nav=document.querySelector('nav.nav'),status=document.getElementById('auth-status'),form=document.getElementById('auth-form');
  let client;
+
+ window.maloePromoEditor=async function(){
+  const host=document.getElementById('dashboard-screen');
+  host.innerHTML='<h2>Codes promo</h2><p>Chargement…</p>';
+  async function request(input){
+   const {data:{session}}=await client.auth.getSession();
+   if(!session)throw Error('Session expirée');
+   const res=await fetch('https://kyzixknnlgdgvxkewmzd.supabase.co/functions/v1/github-admin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':'sb_publishable_E8d7sbrlOLOfs3Q9Fn30Uw_X5QqHVuL'},body:JSON.stringify({path:'products.json',...input})});
+   const data=await res.json();if(!res.ok)throw Error(data.message||data.error||'Erreur serveur');return data;
+  }
+  try{
+   const {data:allowed,error}=await client.rpc('is_admin');if(error||allowed!==true)throw Error('Accès refusé');
+   const read=await request({method:'GET'});
+   const catalogue=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(read.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+   if(!document.querySelector('[data-page="plus"][aria-current="page"]'))return;
+   host.innerHTML='<h2>Codes promo</h2><p class="muted">Remises non cumulables avec le Pack Famille.</p><div id="promo-list"></div><button id="promo-add" type="button">+ Ajouter un code</button> <button id="promo-save" type="button">Enregistrer</button><p id="promo-status" role="status"></p>';
+   const list=host.querySelector('#promo-list'),status=host.querySelector('#promo-status');
+   function add(p={}){
+    const row=document.createElement('section');row.className='panel';
+    row.innerHTML='<label>Code<input data-code type="text" maxlength="40"></label><label>Remise (%)<input data-discount type="number" min="1" max="99" step="1"></label><label>Début (facultatif)<input data-from type="date"></label><label>Fin (facultative)<input data-to type="date"></label><button type="button" data-delete>Supprimer</button>';
+    row.querySelectorAll('input').forEach(x=>{x.style.cssText='display:block;width:100%;padding:10px;margin:6px 0 12px;border:1px solid #dce8ee;border-radius:8px'});
+    row.querySelector('[data-code]').value=p.code||'';row.querySelector('[data-discount]').value=Math.round((p.discount||.1)*100);row.querySelector('[data-from]').value=p.from||'';row.querySelector('[data-to]').value=p.to||'';
+    row.querySelector('[data-delete]').onclick=()=>row.remove();list.append(row);
+   }
+   (catalogue.promoCodes||[]).forEach(add);
+   host.querySelector('#promo-add').onclick=()=>add();
+   host.querySelector('#promo-save').onclick=async function(){
+    this.disabled=true;try{
+     const codes=[...list.children].map(row=>({code:row.querySelector('[data-code]').value.trim().toUpperCase(),discount:Number(row.querySelector('[data-discount]').value)/100,from:row.querySelector('[data-from]').value,to:row.querySelector('[data-to]').value}));
+     if(codes.some(p=>!/^[A-Z0-9_-]{1,40}$/.test(p.code)||!(p.discount>0&&p.discount<1)||(p.from&&p.to&&p.from>p.to))||new Set(codes.map(p=>p.code)).size!==codes.length)throw Error('Vérifie les codes, remises, dates et doublons.');
+     catalogue.promoCodes=codes;
+     const bytes=new TextEncoder().encode(JSON.stringify(catalogue,null,2)+'\n');let binary='';for(const b of bytes)binary+=String.fromCharCode(b);
+     await request({method:'PUT',content:btoa(binary),sha:read.sha});
+     status.textContent='Codes enregistrés. Rouvre la rubrique avant une nouvelle modification.';
+     host.querySelector('#promo-add').disabled=true;return;
+    }catch(e){status.textContent=e.message;this.disabled=false;}
+   };
+  }catch(e){host.textContent='Codes promo : '+e.message;}
+ };
+
  async function subscribeMaloePush(){
   const el=document.getElementById('maloe-notif-status');
   const say=t=>{if(el)el.textContent=t};
