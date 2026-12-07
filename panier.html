@@ -376,11 +376,12 @@
       }
 
       function findValidPromo(codeInput){
+        if (familyPack) return { error: "Les codes promo ne sont pas cumulables avec le Pack Famille." };
         var code = codeInput.trim().toUpperCase();
         var match = promoCodes.filter(function (p) { return p.code.toUpperCase() === code; })[0];
         if (!match) return { error: "Code promo introuvable." };
         if (!retrait) return { error: "Choisissez d'abord vos dates sur la page précédente pour vérifier ce code." };
-        if (retrait < match.from || retrait > match.to) return { error: "Ce code n'est valable que pour une location débutant entre le " + formatDate(match.from) + " et le " + formatDate(match.to) + "." };
+        if ((match.from && retrait < match.from) || (match.to && retrait > match.to)) return { error: "Ce code n'est valable que pour une location débutant entre le " + formatDate(match.from) + " et le " + formatDate(match.to) + "." };
         return { promo: match };
       }
 
