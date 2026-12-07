@@ -191,7 +191,40 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
-    const { data, error } = await supabase.rpc("create_reservation_atomic", {
+    // Le montant de la remise ne provient jamais du navigateur.
+    const normalizedPromo = typeof promoCode === "string" ? promoCode.trim().toUpperCase() : "";
+    let promoRate: number | null = null;
+    if (normalizedPromo) {
+      if (normalizedPromo.length > 100) return json({ error: "Code promo invalide." }, 400);
+      if (input.familyPack === true || packQty.some(q => q > 0)) {
+        return json({ error: "Les codes promo ne sont pas cumulables avec le Pack Famille." }, 400);
+      }
+      let catalog: any;
+      try {
+        const res = await fetch("https://maloe-location.re/products.json", {
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache" },
+          redirect: "error",
+          signal: AbortSignal.timeout(8000)
+        });
+        if (!res.ok) throw new Error("Catalogue indisponible");
+        catalog = await res.json();
+        if (!Array.isArray(catalog.promoCodes)) throw new Error("Catalogue invalide");
+      } catch {
+        return json({ error: "Vérification du code promo momentanément indisponible. Réessayez." }, 503);
+      }
+      const promo = catalog.promoCodes.find((x: any) => typeof x?.code === "string" && x.code.trim().toUpperCase() === normalizedPromo);
+      if (!promo || promo.active === false || promo.enabled === false ||
+          typeof promo.discount !== "number" || !Number.isFinite(promo.discount) ||
+          promo.discount <= 0 || promo.discount >= 1 ||
+          (promo.from && (!validDate(promo.from) || retrait < promo.from)) ||
+          (promo.to && (!validDate(promo.to) || retrait > promo.to))) {
+        return json({ error: "Code promo invalide ou expiré pour ces dates." }, 400);
+      }
+      promoRate = promo.discount;
+    }
+
+    const { data, error } = await supabase.rpc(promoRate === null ? "create_reservation_atomic" : "create_reservation_atomic_with_promo", {
       p_client: {
         prenom: fullName.slice(0, splitAt).trim(),
         nom: fullName.slice(splitAt + 1).trim(),
@@ -203,7 +236,8 @@ Deno.serve(async (req) => {
       p_heure_retrait: slotRetrait,
       p_heure_retour: slotRetour,
       p_lines: mappedLines,
-      p_promo_code: typeof promoCode === "string" ? promoCode.trim() : null,
+      p_promo_code: promoRate === null ? null : normalizedPromo,
+      ...(promoRate === null ? {} : { p_promo_rate: promoRate }),
     });
 
     if (error) {
