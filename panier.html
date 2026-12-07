@@ -378,10 +378,10 @@
       function findValidPromo(codeInput){
         if (familyPack) return { error: "Les codes promo ne sont pas cumulables avec le Pack Famille." };
         var code = codeInput.trim().toUpperCase();
-        var match = promoCodes.filter(function (p) { return p.code.toUpperCase() === code; })[0];
+        var match = promoCodes.filter(function (p) { return typeof p.code === "string" && p.code.trim().toUpperCase() === code && p.active !== false && p.enabled !== false && typeof p.discount === "number" && p.discount > 0 && p.discount < 1; })[0];
         if (!match) return { error: "Code promo introuvable." };
         if (!retrait) return { error: "Choisissez d'abord vos dates sur la page précédente pour vérifier ce code." };
-        if ((match.from && retrait < match.from) || (match.to && retrait > match.to)) return { error: "Ce code n'est valable que pour une location débutant entre le " + formatDate(match.from) + " et le " + formatDate(match.to) + "." };
+        if ((match.from && retrait < match.from) || (match.to && retrait > match.to)) return { error: "Ce code promo n'est pas valable pour ces dates de location." };
         return { promo: match };
       }
 
@@ -591,14 +591,15 @@
             '<div class="field"><label for="client-phone">Téléphone *</label><input type="tel" id="client-phone" placeholder="Votre numéro de téléphone" autocomplete="tel" required></div>' +
             '<div class="field" style="margin-bottom:0;"><label for="client-message">Message (optionnel)</label><textarea id="client-message" rows="3" placeholder="Une précision concernant votre réservation..."></textarea></div>' +
             '<div class="field"><label>Vérification anti-robot</label><div id="turnstile-container"></div><p class="form-note" id="turnstile-status">Veuillez effectuer la vérification anti-robot.</p></div>' +
-            '<div class="payment-info">Après la mise en service du paiement sécurisé Stancer, vous pourrez régler votre location par carte bancaire. Votre réservation sera confirmée automatiquement après validation effective du paiement.</div>' +
+            '<div class="payment-info">Réglez votre location par carte bancaire grâce au paiement sécurisé Stancer. Votre réservation sera confirmée automatiquement après validation effective du paiement.</div>' +
             '<p class="form-note" id="payment-terms-info">Réservation à date et créneau déterminés. Le droit de rétractation ne s’applique pas (article L221-28, 12° du Code de la consommation). Les conditions d’annulation figurent à l’article 6 des <a href="/cgv" target="_blank" rel="noopener">CGV</a>.</p>' +
             '<div class="payment-terms">' +
               '<input type="checkbox" id="accept-rental-terms" required aria-describedby="payment-terms-info">' +
               '<label for="accept-rental-terms">Je reconnais que ma réservation porte sur une prestation de loisirs à date et créneau déterminés, et que je ne bénéficie pas d’un droit de rétractation (art. L221-28, 12° du Code de la consommation). J’ai pris connaissance des conditions d’annulation (article 6) et j’accepte les CGV.</label>' +
             '</div>' +
-            '<button class="btn btn-primary send-btn" id="send-btn" type="button" disabled>Paiement en ligne bientôt disponible</button>' +
-            '<p class="form-note">Aucun paiement ni aucune réservation ne sont effectués pour le moment. La caution sera réglée au retrait du matériel.</p>' +
+            '<button class="btn btn-primary send-btn" id="send-btn" type="button" disabled>Payer ma réservation par carte</button>' +
+            '<p class="form-note" id="reservation-status" role="status" aria-live="polite"></p>' +
+            '<p class="form-note">La caution sera réglée au retrait du matériel.</p>' +
           '</div>';
 
         setupDeliveryForm();
@@ -666,10 +667,6 @@
             if (paymentPending || !termsCheckbox.checked) return;
             var statusEl = document.getElementById("reservation-status");
             if (statusEl) statusEl.textContent = "";
-            if (appliedPromo) {
-              if (statusEl) statusEl.textContent = "Les codes promo ne sont pas encore disponibles pour les réservations en ligne. Retirez le code promo pour continuer.";
-              return;
-            }
             if (!retrait || !retour || !selectedRetraitSlot || !selectedRetourSlot || !computeDays()) {
               if (statusEl) statusEl.textContent = "Vérifiez vos dates et vos créneaux de retrait et de retour.";
               return;
@@ -703,14 +700,14 @@
                   slotRetour: selectedRetourSlot,
                   lines: lines,
                   familyPack: familyPack,
+                  promoCode: appliedPromo ? appliedPromo.code : null,
                   client: { nom: nom, email: email, telephone: telephone },
                   turnstileToken: turnstileToken
                 }
               });
               if (response.error) {
-                var serverMessage = response.data && response.data.error
-                  ? response.data.error
-                  : "Impossible de créer la réservation. Vérifiez les informations et réessayez.";
+                var failure = await response.error?.context?.json?.().catch(function () { return null; });
+                var serverMessage = failure?.error || response.data?.error || "Impossible de créer la réservation. Vérifiez les informations et réessayez.";
                 throw new Error(serverMessage);
               }
               var result = response.data;
@@ -724,7 +721,7 @@
                 body: {
                   action: "create",
                   reservation_id: reservationId,
-                  expected_amount_cents: Math.round(total * 100),
+                  expected_amount_cents: Math.round(finalTotal * 100),
                   terms_accepted: termsCheckbox.checked
                 }
               });
