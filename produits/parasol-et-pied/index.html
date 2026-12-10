@@ -12,6 +12,47 @@
   <link rel="stylesheet" href="/styles/home-redesign.css">
   <link rel="stylesheet" href="/styles/product-detail.css">
   <script type="module" src="/produits/product-detail.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://maloe-location.re/produits/parasol-et-pied/#service",
+      "name": "Location de parasol à l’Ermitage",
+      "description": "Profitez des plages de l’Ermitage et de La Saline-les-Bains. Location de parasol avec pied. Réservez en ligne.",
+      "url": "https://maloe-location.re/produits/parasol-et-pied/",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://maloe-location.re/#organisation",
+        "name": "Maloé Location",
+        "url": "https://maloe-location.re/"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "L’Ermitage-les-Bains, La Réunion"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Catalogue",
+          "item": "https://maloe-location.re/#catalogue"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Parasol + pied",
+          "item": "https://maloe-location.re/produits/parasol-et-pied/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body data-product="parasol">
   <a class="skip-link" href="#main">Aller au contenu</a>
