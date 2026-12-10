@@ -497,7 +497,9 @@
     for (const select of field.querySelectorAll('[data-component]')) {
       for (const option of Array.from(select.options).slice(1)) {
         const key = select.dataset.component + '|' + option.value;
-        option.disabled = (familyStock.get(key) || 0) <= (usage[key] || 0);
+        const remaining = Math.max(0, Number(familyStock.get(key) || 0) - Number(usage[key] || 0));
+        option.disabled = remaining === 0;
+        option.textContent = option.value + (remaining === 0 ? ' · indisponible' : ' · ' + remaining + ' dispo');
       }
     }
   }
