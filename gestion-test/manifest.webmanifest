@@ -1,0 +1,20 @@
+{
+  "name": "Maloé Test",
+  "short_name": "Maloé Test",
+  "id": "/gestion-test/",
+  "description": "Application de gestion des locations Maloé Location",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0b5563",
+  "icons": [
+    {
+      "src": "../images/logo-hero.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
