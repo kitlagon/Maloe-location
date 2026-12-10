@@ -1,39 +1,59 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><base href="/gestion-app/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a537a"><link id="app-manifest" rel="manifest" href="./manifest.webmanifest"><script>
-if(window.location.pathname==="/maloe-gestion-mobile/"){
- document.getElementById('app-manifest').href='/gestion-app/mobile.webmanifest';
-}
-</script><link rel="icon" href="../images/logo-hero.webp"><title>Maloé Gestion</title>
+<html lang="fr"><head><meta charset="utf-8"><base href="/gestion-app/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b5563"><link id="app-manifest" rel="manifest" href="./manifest.webmanifest"><script>if(window.location.pathname==="/maloe-gestion-mobile/"){document.getElementById('app-manifest').href='/gestion-app/mobile.webmanifest';}</script><link rel="icon" href="../images/logo-hero.webp"><meta name="robots" content="noindex,nofollow"><title>Maloé Gestion</title>
 <style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#12334a;background:#f3f8fb}*{box-sizing:border-box}body{margin:0}header{background:#0a537a;color:white;padding:22px 18px 18px}header .top{display:flex;align-items:center;gap:12px;max-width:650px;margin:auto}header img{width:60px;height:60px;object-fit:contain}h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:#d5edf7;font-size:13px}.demo{background:#fff0ca;color:#684b00;text-align:center;padding:10px;font-weight:650;font-size:13px}main{max-width:650px;margin:auto;padding:18px 16px 105px}h2{font-size:20px;margin:6px 0 16px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,.panel{background:white;border:1px solid #e0eaf0;border-radius:16px;padding:17px;box-shadow:0 2px 10px #15334b08}.card small{display:block;color:#607b8a;font-size:12px;margin-top:9px}.card strong{font-size:27px}.panel{margin-top:16px}.panel h3{margin:0 0 14px;font-size:16px}.item{padding:13px 0;border-top:1px solid #e9eff3;display:flex;justify-content:space-between;gap:10px}.item:first-of-type{border-top:0}.item span{color:#557486;font-size:13px}.pill{border-radius:99px;padding:5px 9px;background:#e3f2fb;color:#07547b;font-size:12px;white-space:nowrap;align-self:center}.muted{color:#637d8c;font-size:14px;line-height:1.5}.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dce8ee;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}.nav button{flex:1;max-width:130px;border:0;background:transparent;padding:12px 2px 10px;color:#5b7482;font-size:11px;cursor:pointer}.nav button[aria-current=page]{color:#07547b;font-weight:750;background:#e9f5fb}.nav b{display:block;font-size:22px;margin-bottom:3px}.notice{border-left:4px solid #0b6b9d;background:#e8f4fb;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}button:focus-visible{outline:3px solid #f1b743;outline-offset:-3px}
-.auth{max-width:420px;margin:24px auto;background:#fff;padding:22px;border:1px solid #dce8ee;border-radius:16px}.auth label{display:block;font-weight:600;font-size:13px;margin:14px 0 5px}.auth input{width:100%;padding:12px;border:1px solid #b4c9d5;border-radius:8px;font:inherit}.auth button,.logout{background:#0a537a;color:white;border:0;border-radius:8px;padding:12px 16px;font:inherit;margin-top:15px;cursor:pointer}.logout{margin:0 0 15px}#auth-status{color:#a12727;font-size:13px}[hidden]{display:none!important}
+:root{--ink:#12323a;--soft:#52666b;--bg:#f6f4ef;--sea:#0b5563;--mint:#dcefee;--coral:#ffd9c2;--rust:#6b2a0a;--line:#eeeae1;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
+header{background:var(--sea);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 20px}header .top{display:flex;align-items:center;gap:12px;max-width:620px;margin:auto}header img{width:60px;height:60px;object-fit:contain}header h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:#d5edf7;font-size:13px}
+body.logged header{display:none}
+main{max-width:620px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px 110px}
+h2{font-size:30px;font-weight:800;margin:0 0 16px;line-height:1.15}h3{font-size:17px;font-weight:800;margin:0 0 10px}h4{margin:0 0 8px;font-size:15px}
+.sub{color:var(--soft);font-size:15px;margin:-12px 0 18px}
+.muted{color:var(--soft);font-size:14px;line-height:1.5}
+.panel,.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{margin:0}.card strong{display:block;font-size:36px;line-height:1.1}.card small{font-size:15px;font-weight:600}.card.out{background:var(--sea);color:#fff}.card.back{background:var(--coral);color:var(--rust)}
+.item{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.item:first-of-type{border-top:0}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:24px;border:2px solid var(--sea);background:#fff;color:var(--sea);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f1b743;outline-offset:2px}
+.logout,.auth button,.primary{background:var(--sea);color:#fff;margin:12px 8px 0 0}
+.wide{display:block;width:100%;margin:12px 0 0}
+.ghost{background:transparent;color:var(--sea);margin:12px 8px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:18px;padding:16px;margin-top:12px}
+a{color:var(--sea)}
+label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+input,select{font:inherit;width:100%;min-height:46px;padding:10px 12px;margin-top:5px;border:1px solid #c9c3b6;border-radius:12px;background:#fff;color:var(--ink)}
+summary{cursor:pointer;font-weight:700;color:var(--sea);padding:12px 0 0}
+.pill{display:inline-block;border-radius:99px;padding:5px 12px;background:var(--mint);color:var(--sea);font-size:13px;font-weight:700;white-space:nowrap}.pill.back{background:var(--coral);color:var(--rust)}
+.op{background:#fff;border-radius:18px;padding:12px 14px;margin-top:10px;display:flex;align-items:center;gap:12px}.op .time{font-weight:800;width:48px;flex:none}.op .who{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:inherit;padding:0;border-radius:6px;font-weight:400}.op .who b{display:block}.op .who span:not(.pill){display:block;color:var(--soft);font-size:14px}.op .who .pill{margin-top:4px}.op>button.act{flex:none;padding:8px 14px;font-size:14px}.done{color:#176048;font-weight:700;font-size:14px}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ddd7cb;margin-top:18px;padding-top:14px;color:var(--soft)}.total strong{font-size:20px;color:var(--ink)}
+.empty{background:#fff;border-radius:18px;padding:24px 16px;text-align:center;color:var(--soft);margin-top:10px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.week button{padding:6px 0;min-height:62px;border:0;border-radius:14px;color:var(--ink);font-size:12px;line-height:1.3}.week button b{display:block;font-size:18px}.week button.has::after{content:"•";display:block;line-height:.6}.week button:not(.has)::after{content:"";display:block;height:.6em}.week button[aria-pressed=true]{background:var(--sea);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tools button{border:0;padding:8px 16px;font-size:14px}.tools button[aria-pressed=true]{background:var(--sea);color:#fff}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.sizes>div{background:var(--mint);border-radius:12px;padding:8px 2px;font-size:13px}.sizes b{display:block;font-size:22px}.sizes>div.none,.item.none{color:#9a3412}.sizes>div.none{background:var(--coral)}
+.notice{background:var(--mint);padding:14px;border-radius:14px;font-size:14px;line-height:1.5}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e4dfd4;display:flex;justify-content:center;gap:2px;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}.nav button{flex:1;max-width:130px;border:0;border-radius:18px;background:transparent;color:var(--soft);font-size:12px;padding:6px 0;min-height:52px}.nav button[aria-current=page]{background:var(--mint);color:var(--sea)}.nav svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auth{max-width:420px;margin:24px 16px;background:#fff;padding:22px;border-radius:18px}@media(min-width:460px){.auth{margin:24px auto}}.auth h2{font-size:22px}.auth button{width:100%;margin-top:18px}#auth-status{color:#a12727;font-size:13px}
 body:has(#edl-dialog[open]){overflow:hidden}
-#edl-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#f3f8fb;color:inherit}
+#edl-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:inherit}
 #edl-dialog[open]{display:flex;flex-direction:column}
-.edl-toolbar{flex:none;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#0a537a}
-.edl-toolbar button{padding:8px 10px;border:0;border-radius:8px;font:inherit;background:white;color:#0a537a;cursor:pointer}
+.edl-toolbar{flex:none;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--sea)}
 #edl-frame{flex:1;min-height:0;width:100%;border:0}
-.update-notice{padding:10px 16px;text-align:center;background:#e8f4fb;font-size:14px}
-.update-notice a{font-weight:700;color:#0a537a}
-.location-edl{padding:12px;margin:8px 0 14px;border:1px solid #dce8ee;border-radius:12px;background:#f5f9fc}
-.location-edl h4{margin:0 0 8px;font-size:14px}
-.location-edl dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-.location-edl dl>div{background:white;border-radius:8px;padding:8px;min-width:0}
-.location-edl dt{font-weight:650}
-.location-edl dd{margin:2px 0 0;font-size:13px;color:#526b7a}
-.location-edl dd[data-done]{color:#176048;font-weight:700}
-.location-edl .logout{margin:0;max-width:100%}
-</style></head><body>
-<header><div class="top"><img src="../images/logo-hero.webp" alt=""><div><h1>Maloé Gestion</h1><p>Version <span id="app-version">1.10</span></p></div></div></header>
-<div class="demo">ESPACE DE GESTION — Maloé Location</div>
+.update-notice{padding:10px 16px;text-align:center;background:var(--mint);font-size:14px}.update-notice a{font-weight:700}
+.location-edl{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.location-edl dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.location-edl dl>div{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+.location-edl dt{font-weight:700}.location-edl dd{margin:2px 0 0;font-size:13px;color:var(--soft)}.location-edl dd[data-done]{color:#176048;font-weight:700}
+.location-edl .logout{width:100%;margin:10px 0 0}
+.week button::after{display:none!important}.week button.past b{text-decoration:line-through;color:#89979a}.week button.past[aria-pressed=true] b{color:#d5edf7}.day-counts{display:flex;justify-content:center;gap:2px;min-height:17px;margin-top:3px}.day-out,.day-back{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 2px;border-radius:20px;color:white;font-size:10px;font-weight:800}.day-out{background:#16865c}.day-back{background:#b85b20}.day-legend{display:flex;justify-content:center;gap:16px;margin-top:8px;font-size:12px;color:var(--soft)}.day-legend i{min-width:9px;width:9px;height:9px;padding:0}</style></head><body>
+<header><div class="top"><img src="../images/logo-hero.webp" alt=""><div><h1>Maloé Gestion</h1><p>Version <span id="app-version">2.0</span></p></div></div></header>
 <div class="update-notice" id="app-update" hidden role="status">Une mise à jour de Maloé Gestion est disponible. <a id="app-update-link">Ouvrir la nouvelle version</a></div>
 <section class="auth" id="auth-panel"><h2>Connexion administrateur</h2><p class="muted">Accès réservé au gestionnaire de Maloé Location.</p><form id="auth-form"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="username" required><label for="auth-password">Mot de passe</label><input id="auth-password" type="password" autocomplete="current-password" required><button type="submit">Se connecter</button></form><p id="auth-status" role="status"></p></section><main id="view" aria-live="polite" hidden><div id="dashboard-screen"></div></main>
 <nav class="nav" aria-label="Navigation de l'application" hidden>
-<button type="button" data-page="accueil" aria-current="page"><b>⌂</b>Accueil</button>
-<button type="button" data-page="planning"><b>▦</b>Planning</button>
-<button type="button" data-page="locations"><b>✓</b>Locations</button>
-<button type="button" data-page="stock"><b>▣</b>Stock</button>
-<button type="button" data-page="plus"><b>☰</b>Plus</button>
+<button type="button" data-page="accueil" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Accueil</button>
+<button type="button" data-page="planning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>Planning</button>
+<button type="button" data-page="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Locations</button>
+<button type="button" data-page="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg>Stock</button>
+<button type="button" data-page="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Plus</button>
 </nav>
 <dialog id="edl-dialog" aria-label="État des lieux">
  <div class="edl-toolbar"><button id="edl-back" type="button" autofocus>← Retour aux locations</button></div>
@@ -41,11 +61,11 @@ body:has(#edl-dialog[open]){overflow:hidden}
 </dialog>
 <script>
 const screens={
-accueil:`<h2>Tableau de bord</h2><div class="cards"><div class="card"><strong>3</strong><small>Réservations du jour</small></div><div class="card"><strong>2</strong><small>Départs prévus</small></div><div class="card"><strong>1</strong><small>Retours prévus</small></div><div class="card"><strong>425 €</strong><small>CA du mois</small></div></div><section class="panel"><h3>Prochaines opérations</h3><div class="item"><div><b>09:00 · Départ PMT</b><br><span>Client fictif A</span></div><span class="pill">Départ</span></div><div class="item"><div><b>17:00 · Retour parasol</b><br><span>Client fictif B</span></div><span class="pill">Retour</span></div></section>`,
-planning:`<h2>Planning</h2><div class="notice">Le calendrier sera relié aux réservations Supabase après validation de la connexion sécurisée.</div><section class="panel"><h3>Exemples d'opérations</h3><div class="item"><b>09:00 · PMT</b><span>Départ fictif</span></div><div class="item"><b>17:00 · Parasol</b><span>Retour fictif</span></div></section>`,
-locations:`<h2>Locations</h2><div class="notice">Les réservations, paiements, états des lieux et documents seront accessibles ici après connexion au serveur.</div><section class="panel"><h3>Parcours prévu</h3><div class="item">Réservation <span>→</span></div><div class="item">Départ et photos <span>→</span></div><div class="item">Retour et PDF <span>→</span></div></section>`,
-stock:`<h2>Stock et matériel</h2><div class="notice">La disponibilité devra respecter les stocks réels et le délai de 45 minutes entre retour et nouveau départ.</div><section class="panel"><h3>Familles de matériel</h3><div class="item">Palmes et masques <span>À connecter</span></div><div class="item">Glacières et parasols <span>À connecter</span></div><div class="item">Caméras et packs <span>À connecter</span></div></section>`,
-plus:`<h2>Autres fonctions</h2><section class="panel"><button type="button" onclick="window.maloePromoEditor()" style="padding:12px;width:100%;background:#0a537a;color:white;border:0;border-radius:10px">Codes promo</button></section><section class="panel"><h3>Fonctions à développer</h3><div class="item">Statistiques <span>À venir</span></div><div class="item">Factures <span>À venir</span></div><div class="item">Notifications <span>Activation</span></div><div style="padding:12px 0"><p class="muted">Alertes souhaitées : demandes de livraison, nouvelles réservations payées, annulations et retours prévus. Les e-mails de réservation sont déjà configurés. Active ton téléphone pour recevoir les notifications automatiques en arrière-plan.</p><button type="button" onclick="window.maloeSubscribePush()" style="padding:12px;border:0;border-radius:10px;background:#0a537a;color:white;font-weight:700;margin-bottom:8px">Activer les alertes automatiques</button><button type="button" onclick="window.maloeTestNotification()" style="padding:12px;border:0;border-radius:10px;background:#0a537a;color:white;font-weight:700">Autoriser et tester les notifications Android</button><p id="maloe-notif-status" role="status" class="muted"></p></div><div class="item">Paramètres administrateur <span>À venir</span></div></section><p class="muted">Accès réservé à l'administration de Maloé Location.</p>`
+accueil:`<h2>Aujourd’hui</h2><p class="muted">Chargement…</p>`,
+planning:`<h2>Planning</h2><p class="muted">Chargement…</p>`,
+locations:`<h2>Locations</h2><p class="muted">Chargement…</p>`,
+stock:`<h2>Stock</h2><p class="muted">Chargement…</p>`,
+plus:`<h2>Plus</h2><button type="button" class="row" onclick="window.maloePromoEditor()">Codes promo <span aria-hidden="true">›</span></button><section class="panel"><h3>Alertes sur ce téléphone</h3><p class="muted">Active les alertes automatiques sur ce téléphone.</p><button type="button" class="wide primary" onclick="window.maloeSubscribePush()">Activer les alertes automatiques</button><button type="button" class="wide" onclick="window.maloeTestNotification()">Tester les notifications Android</button><p id="maloe-notif-status" role="status" class="muted"></p></section><section class="panel muted"><div class="item">Statistiques <span>Bientôt</span></div><div class="item">Factures <span>Bientôt</span></div><div class="item">Paramètres <span>Bientôt</span></div></section><button type="button" id="logout" class="wide">Se déconnecter</button><p class="muted" data-version></p>`
 };
 async function maloeTestNotification(){
  const msg=document.getElementById('maloe-notif-status');
@@ -60,7 +80,7 @@ async function maloeTestNotification(){
  }catch(e){say('Test impossible : '+(e?.message||'erreur inconnue'))}
 }
 window.maloeTestNotification=maloeTestNotification;
-function show(page){if(!Object.hasOwn(screens,page))return;document.getElementById('dashboard-screen').innerHTML=screens[page];document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
+function show(page){if(!Object.hasOwn(screens,page))return;document.getElementById('dashboard-screen').innerHTML=screens[page];const v=document.querySelector('#dashboard-screen [data-version]');if(v)v.textContent='Version '+document.getElementById('app-version').textContent;window.scrollTo(0,0);document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{window.maloeSelectedReservation=null;show(b.dataset.page);if(b.dataset.page==='accueil'&&window.refreshMaloeDashboard)window.refreshMaloeDashboard();if(b.dataset.page==='planning'&&window.refreshMaloePlanning)window.refreshMaloePlanning();if(b.dataset.page==='locations'&&window.refreshMaloeLocations)window.refreshMaloeLocations();if(b.dataset.page==='stock'&&window.refreshMaloeStock)window.refreshMaloeStock()}));show('accueil');
 
 async function appNotificationRegistration(){
@@ -85,13 +105,11 @@ async function checkAppVersion(){
   // The update can be checked again when the app returns to the foreground.
  }
 }
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));}
 window.addEventListener('pageshow',checkAppVersion);
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible')checkAppVersion();
 });
-if('serviceWorker' in navigator){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));
-}
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -174,7 +192,8 @@ if('serviceWorker' in navigator){
   if(edlFrame.contentWindow?.maloeEdlCanClose?.()===false)return;
   const reservationId=edlDialog.dataset.reservation;
   closeEdl();
-  loadLocations({background:true,reservationId});
+  if(document.querySelector('[data-page="accueil"][aria-current="page"]'))loadDashboard();
+  else loadLocations({background:true,reservationId});
  }
  document.getElementById('edl-back').addEventListener('click',returnFromEdl);
  edlDialog.addEventListener('cancel',event=>{
@@ -189,15 +208,16 @@ if('serviceWorker' in navigator){
   edlDialog.showModal();
  }
 
- function lock(message=''){closeEdl();window.maloePlanningTicket=(window.maloePlanningTicket||0)+1;window.maloeDashboardTicket=(window.maloeDashboardTicket||0)+1;view.hidden=true;nav.hidden=true;panel.hidden=false;document.getElementById('auth-password').value='';status.textContent=message;}
- function unlock(){panel.hidden=true;view.hidden=false;nav.hidden=false;if(!document.getElementById('logout')){const b=document.createElement('button');b.id='logout';b.className='logout';b.textContent='Se déconnecter';view.prepend(b);b.addEventListener('click',async()=>{lock();try{await client.auth.signOut()}catch{lock('Déconnexion non confirmée. Réessaie.')}})}}
+ function lock(message=''){closeEdl();window.maloePlanningTicket=(window.maloePlanningTicket||0)+1;window.maloeDashboardTicket=(window.maloeDashboardTicket||0)+1;view.hidden=true;nav.hidden=true;panel.hidden=false;document.body.classList.remove('logged');document.getElementById('auth-password').value='';status.textContent=message;}
+ function unlock(){panel.hidden=true;view.hidden=false;nav.hidden=false;document.body.classList.add('logged')}
+ view.addEventListener('click',async event=>{if(!event.target.closest('#logout'))return;lock();show('accueil');try{await client.auth.signOut()}catch{lock('Déconnexion non confirmée. Réessaie.')}});
  async function verify(){const {data,error}=await client.auth.getUser();if(error||!data.user){lock();return}const {data:allowed,error:permissionError}=await client.rpc('is_admin');if(permissionError||allowed!==true){lock('Ce compte ne possède pas les droits administrateur.');return}unlock();if(new URLSearchParams(location.search).get('vue')==='livraisons'){show('locations');await loadDeliveryRequests()}else await loadDashboard()}
 
  async function loadDashboard(){
   const ticket=window.maloeDashboardTicket=(window.maloeDashboardTicket||0)+1;
   const screen=document.getElementById('dashboard-screen');
   if(!screen||view.hidden)return;
-  screen.innerHTML='<h2>Tableau de bord</h2><p class="muted">Chargement des réservations…</p>';
+  screen.innerHTML='<h2>Aujourd’hui</h2><p class="muted">Chargement des réservations…</p>';
   try{
    const {data:who,error:authError}=await client.auth.getUser();
    if(authError||!who.user)throw Error('Session expirée');
@@ -209,7 +229,7 @@ if('serviceWorker' in navigator){
    const endMonth=new Date(end.getTime()-86400000).toISOString().slice(0,10);
    async function all(make){const out=[];for(let i=0;i<10000;i+=500){const {data,error}=await make().range(i,i+499);if(error)throw error;out.push(...data);if(data.length<500)return out}throw Error('Trop de réservations pour ce tableau de bord')}
    const [daily,monthly]=await Promise.all([
-    all(()=>client.from('reservations').select('id,date_retrait,date_retour,heure_retrait,heure_retour,statut,expires_at,retour_effectif_at,paiement_confirme_at,mode_test,stancer_payment_status,etats_des_lieux(type)').lte('date_retrait',today).gte('date_retour',today)),
+    all(()=>client.from('reservations').select('id,date_retrait,date_retour,heure_retrait,heure_retour,statut,expires_at,retour_effectif_at,paiement_confirme_at,mode_test,stancer_payment_status,client:clients(nom,prenom),reservation_items(quantite,produit:produits(nom)),etats_des_lieux(type)').lte('date_retrait',today).gte('date_retour',today)),
     all(()=>client.from('reservations').select('id,total,date_retrait,statut,paiement_confirme_at,mode_test,stancer_payment_status').gte('date_retrait',month+'-01').lte('date_retrait',endMonth))
    ]);
    if(ticket!==window.maloeDashboardTicket||view.hidden)return;
@@ -222,11 +242,30 @@ if('serviceWorker' in navigator){
    const revenue=paid.reduce((sum,r)=>sum+(Number(r.total)||0),0);
    const euro=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(revenue);
    const safe=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-   const ops=valid.filter(r=>r.date_retrait===today||r.date_retour===today).sort((a,b)=>(a.heure_retrait||'').localeCompare(b.heure_retrait||'')).slice(0,12);
-   screen.innerHTML='<h2>Tableau de bord · '+safe(today.split('-').reverse().join('/'))+'</h2><div class="cards"><div class="card"><strong>'+valid.length+'</strong><small>Locations prévues aujourd’hui</small></div><div class="card"><strong>'+departs+'</strong><small>Départs prévus</small></div><div class="card"><strong>'+retours+'</strong><small>Retours prévus</small></div><div class="card"><strong>'+enCours+'</strong><small>Locations en cours (estimées)</small></div></div><section class="panel"><h3>Réservations payées · mois en cours</h3><strong>'+safe(euro)+'</strong><p class="muted">Total des réservations confirmées payées, classées par date de retrait. Hors tests et remboursements éventuels.</p></section><section class="panel"><h3>Opérations du jour</h3>'+(ops.length?ops.map(r=>'<div class="item"><b>'+safe(r.date_retrait===today?'Départ '+(r.heure_retrait||''):'Retour '+(r.heure_retour||''))+'</b><span>Réservation '+safe(String(r.id).slice(0,8))+'</span></div>').join(''):'<p class="muted">Aucune opération prévue aujourd’hui.</p>')+'</section><p class="muted">Lecture seule · actualisation à chaque ouverture de l’accueil. Les réservations de test sont exclues.</p>';
-  }catch(error){if(ticket!==window.maloeDashboardTicket||view.hidden)return;screen.innerHTML='<h2>Tableau de bord</h2><div class="notice">Impossible de charger les réservations. Aucune donnée fictive n’est affichée. Vérifie ta connexion et réessaie.</div><button id="retry-dashboard" class="logout">Réessayer</button>';document.getElementById('retry-dashboard').onclick=loadDashboard;}
+   const ops=[];
+   for(const r of valid){
+    if(r.date_retrait===today)ops.push({r,kind:'depart',time:r.heure_retrait||''});
+    if(r.date_retour===today)ops.push({r,kind:'retour',time:r.heure_retour||''});
+   }
+   ops.sort((a,b)=>a.time.localeCompare(b.time));
+   const row=({r,kind,time})=>{
+    const cl=Array.isArray(r.client)?r.client[0]:r.client;
+    const name=[cl?.prenom,cl?.nom].filter(Boolean).join(' ')||'Client non renseigné';
+    const gear=(r.reservation_items||[]).map(i=>(i.quantite||1)+' × '+(Array.isArray(i.produit)?i.produit[0]?.nom:i.produit?.nom||'Matériel')).join(', ');
+    const started=Boolean(r.retour_effectif_at)||(r.etats_des_lieux||[]).some(x=>x.type==='depart');
+    const done=kind==='depart'?started:Boolean(r.retour_effectif_at);
+    const can=!done&&r.statut!=='en_attente_paiement'&&(kind==='depart'||started);
+    return '<div class="op"><span class="time">'+safe(time.slice(0,5)||'--:--')+'</span><button type="button" class="who" data-open-reservation="'+safe(r.id)+'"><b>'+safe(name)+'</b><span>'+safe(gear||'Matériel non renseigné')+'</span><span class="pill'+(kind==='retour'?' back':'')+'">'+(kind==='depart'?'Départ':'Retour')+'</span></button>'+(done?'<span class="done">✓ Fait</span>':can?'<button type="button" class="act" data-edl-reservation="'+safe(r.id)+'" data-edl-stage="'+kind+'">Faire</button>':'')+'</div>';
+   };
+   const longDay=new Date(today+'T00:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+   const monthName=new Date(today+'T00:00:00Z').toLocaleDateString('fr-FR',{month:'long',timeZone:'UTC'});
+   screen.innerHTML='<h2>Aujourd’hui</h2><p class="sub">'+safe(longDay)+' · '+enCours+' location(s) en cours</p><div class="cards"><div class="card out"><strong>'+departs+'</strong><small>Départs</small></div><div class="card back"><strong>'+retours+'</strong><small>Retours</small></div></div><h3 style="margin-top:22px">À faire</h3>'+(ops.length?ops.map(row).join(''):'<div class="empty">Rien de prévu aujourd’hui.</div>')+'<div class="total"><span>Encaissé en '+safe(monthName)+'</span><strong>'+safe(euro)+'</strong></div>';
+   for(const b of screen.querySelectorAll('[data-edl-reservation]'))b.onclick=()=>openEdl(b.dataset.edlReservation,b.dataset.edlStage);
+   for(const b of screen.querySelectorAll('[data-open-reservation]'))b.onclick=()=>openReservation(b.dataset.openReservation);
+  }catch(error){if(ticket!==window.maloeDashboardTicket||view.hidden)return;screen.innerHTML='<h2>Aujourd’hui</h2><div class="notice">Impossible de charger les réservations. Aucune donnée fictive n’est affichée. Vérifie ta connexion et réessaie.</div><button id="retry-dashboard" class="logout">Réessayer</button>';document.getElementById('retry-dashboard').onclick=loadDashboard;}
  }
  window.refreshMaloeDashboard=loadDashboard;
+ function openReservation(id){window.maloeNewReservationOpen=false;window.maloeSelectedReservation=id;locationsFilter='actives';show('locations');loadLocations({reservationId:id})}
 
 
  let planningAnchor=new Intl.DateTimeFormat('en-CA',{timeZone:'Indian/Reunion',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),planningMode='day';
@@ -240,20 +279,24 @@ if('serviceWorker' in navigator){
   try{
    const {data:who,error:authError}=await client.auth.getUser();if(authError||!who.user)throw Error('Session expirée');
    const {data:allowed,error:permissionError}=await client.rpc('is_admin');if(permissionError||allowed!==true)throw Error('Accès administrateur refusé');
-   const start=planningMode==='day'?planningAnchor:moveDay(planningAnchor,-((new Date(planningAnchor+'T00:00:00Z').getUTCDay()+6)%7));
-   const end=moveDay(start,planningMode==='day'?0:6);
+   const start=moveDay(planningAnchor,-((new Date(planningAnchor+'T00:00:00Z').getUTCDay()+6)%7));
+   const end=moveDay(start,6);
    const rows=[];for(let i=0;i<10000;i+=500){const {data,error}=await client.from('reservations').select('id,date_retrait,date_retour,heure_retrait,heure_retour,statut,expires_at,mode_test,retour_effectif_at,client:clients(nom,prenom),reservation_items(quantite,produit:produits(nom)),etats_des_lieux(type)').lte('date_retrait',end).gte('date_retour',start).order('date_retrait').range(i,i+499);if(error)throw error;rows.push(...data);if(data.length<500)break;if(i===9500)throw Error('Trop de réservations')}
    if(ticket!==window.maloePlanningTicket||view.hidden||!document.querySelector('[data-page="planning"][aria-current="page"]'))return;
    const active=r=>{const s=(r.statut||'').toLowerCase();return !/annul|cancel|refus|expir/.test(s)&&!(s==='en_attente_paiement'&&(!r.expires_at||Date.parse(r.expires_at)<=Date.now()))};
    const list=rows.filter(active);
    const dates=[];for(let d=start;d<=end;d=moveDay(d,1))dates.push(d);
-   const entries=dates.map(d=>{const events=[];for(const r of list){const cl=Array.isArray(r.client)?r.client[0]:r.client;const name=[cl?.prenom,cl?.nom].filter(Boolean).join(' ')||'Client non renseigné';const gear=(r.reservation_items||[]).map(i=>(i.quantite||1)+' × '+(Array.isArray(i.produit)?i.produit[0]?.nom:i.produit?.nom||'Matériel')).join(', ');if(r.date_retrait===d)events.push({time:r.heure_retrait||'--:--',kind:'Départ',name,gear,id:r.id});if(r.date_retour===d)events.push({time:r.heure_retour||'--:--',kind:'Retour',name,gear,id:r.id})}events.sort((a,b)=>a.time.localeCompare(b.time));return '<section class="panel"><h3>'+safePlanning(dayLabel(d))+'</h3>'+(events.length?events.map(e=>'<button type="button" class="item" data-planning-reservation="'+safePlanning(e.id)+'" style="display:flex;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #e9eff3;padding:13px 0;color:inherit;font:inherit;cursor:pointer"><div><b>'+safePlanning(e.time)+' · '+safePlanning(e.kind)+'</b><div>'+safePlanning(e.name)+'</div><small>'+safePlanning(e.gear||'Matériel non renseigné')+'</small></div><span aria-hidden="true">›</span></button>').join(''):'<p class="muted">Aucun départ ni retour prévu.</p>')+'</section>'}).join('');
-   screen.innerHTML='<h2>Planning des locations</h2><div class="panel"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="plan-day" class="logout" aria-pressed="'+(planningMode==='day')+'">Jour</button><button id="plan-week" class="logout" aria-pressed="'+(planningMode==='week')+'">Semaine</button></div><div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><button id="plan-prev" class="logout" aria-label="Précédent">‹</button><b>'+safePlanning(dayLabel(start))+(planningMode==='week'?' – '+safePlanning(dayLabel(end)):'')+'</b><button id="plan-next" class="logout" aria-label="Suivant">›</button></div><button id="plan-today" class="logout">Aujourd’hui</button></div>'+entries+'<p class="muted">Lecture seule · réservations réelles et de test affichées ; annulations exclues. Le délai de 45 minutes reste appliqué côté serveur pour la disponibilité du matériel.</p>';
-   for(const btn of screen.querySelectorAll('[data-planning-reservation]'))btn.onclick=()=>{window.maloeSelectedReservation=btn.dataset.planningReservation;locationsFilter='actives';show('locations');loadLocations({reservationId:window.maloeSelectedReservation})};
-   document.getElementById('plan-day').onclick=()=>{planningMode='day';loadPlanning()};
-   document.getElementById('plan-week').onclick=()=>{planningMode='week';loadPlanning()};
-   document.getElementById('plan-prev').onclick=()=>{planningAnchor=moveDay(planningAnchor,planningMode==='day'?-1:-7);loadPlanning()};
-   document.getElementById('plan-next').onclick=()=>{planningAnchor=moveDay(planningAnchor,planningMode==='day'?1:7);loadPlanning()};
+   const byDay=new Map(dates.map(d=>{const events=[];for(const r of list){const cl=Array.isArray(r.client)?r.client[0]:r.client;const name=[cl?.prenom,cl?.nom].filter(Boolean).join(' ')||'Client non renseigné';const gear=(r.reservation_items||[]).map(i=>(i.quantite||1)+' × '+(Array.isArray(i.produit)?i.produit[0]?.nom:i.produit?.nom||'Matériel')).join(', ');if(r.date_retrait===d)events.push({time:r.heure_retrait||'--:--',kind:'Départ',name,gear,id:r.id,test:r.mode_test});if(r.date_retour===d)events.push({time:r.heure_retour||'--:--',kind:'Retour',name,gear,id:r.id,test:r.mode_test})}events.sort((a,b)=>a.time.localeCompare(b.time));return [d,events]}));
+   const event=e=>'<div class="op"><span class="time">'+safePlanning(e.time.slice(0,5))+'</span><button type="button" class="who" data-planning-reservation="'+safePlanning(e.id)+'"><b>'+safePlanning(e.name)+(e.test?' (test)':'')+'</b><span>'+safePlanning(e.gear||'Matériel non renseigné')+'</span></button><span class="pill'+(e.kind==='Retour'?' back':'')+'">'+e.kind+'</span></div>';
+   const section=d=>'<h3 style="margin:20px 0 0">'+safePlanning(dayLabel(d))+'</h3>'+(byDay.get(d).length?byDay.get(d).map(event).join(''):'<div class="empty">Rien de prévu ce jour-là.</div>');
+   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Indian/Reunion',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const strip=dates.map(d=>{const x=new Date(d+'T00:00:00Z'),events=byDay.get(d),out=events.filter(e=>e.kind==='Départ').length,back=events.filter(e=>e.kind==='Retour').length;return '<button type="button" data-day="'+d+'" class="'+(d<today?'past':'')+'" aria-pressed="'+(planningMode==='day'&&d===planningAnchor)+'" aria-label="'+safePlanning(dayLabel(d))+', '+out+' départ(s), '+back+' retour(s)">'+x.toLocaleDateString('fr-FR',{weekday:'short',timeZone:'UTC'}).replace('.','')+'<b>'+x.getUTCDate()+'</b><span class="day-counts">'+(out?'<span class="day-out">'+out+'</span>':'')+(back?'<span class="day-back">'+back+'</span>':'')+'</span></button>'}).join('');
+   screen.innerHTML='<h2>Planning</h2><p class="sub">'+safePlanning(new Date(planningAnchor+'T00:00:00Z').toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'}))+'</p><div class="week">'+strip+'</div><div class="day-legend"><span><i class="day-out"></i> Départs</span><span><i class="day-back"></i> Retours</span></div><div class="tools"><button type="button" id="plan-prev" aria-label="Semaine précédente">‹</button><button type="button" id="plan-today">Aujourd’hui</button><button type="button" id="plan-next" aria-label="Semaine suivante">›</button><button type="button" id="plan-week" aria-pressed="'+(planningMode==='week')+'">Toute la semaine</button></div>'+(planningMode==='week'?dates.map(section).join(''):section(planningAnchor));
+   for(const btn of screen.querySelectorAll('[data-planning-reservation]'))btn.onclick=()=>{openReservation(btn.dataset.planningReservation)};
+   for(const b of screen.querySelectorAll('[data-day]'))b.onclick=()=>{planningAnchor=b.dataset.day;planningMode='day';loadPlanning()};
+   document.getElementById('plan-week').onclick=()=>{planningMode=planningMode==='week'?'day':'week';loadPlanning()};
+   document.getElementById('plan-prev').onclick=()=>{planningAnchor=moveDay(planningAnchor,-7);loadPlanning()};
+   document.getElementById('plan-next').onclick=()=>{planningAnchor=moveDay(planningAnchor,7);loadPlanning()};
    document.getElementById('plan-today').onclick=()=>{planningAnchor=new Intl.DateTimeFormat('en-CA',{timeZone:'Indian/Reunion',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());loadPlanning()};
   }catch(e){if(ticket!==window.maloePlanningTicket||view.hidden)return;screen.innerHTML='<h2>Planning</h2><div class="notice">Impossible de charger le planning. Aucune donnée fictive n’est affichée.</div><button id="plan-retry" class="logout">Réessayer</button>';document.getElementById('plan-retry').onclick=loadPlanning}
  }
@@ -482,15 +525,15 @@ if('serviceWorker' in navigator){
   const focusId=window.maloeSelectedReservation;
   const rows=(locationsFilter==='tests'?selected:selected.filter(r=>!r.mode_test||r.id===focusId)).filter(r=>!focusId||r.id===focusId).slice(0,100);
   if(window.maloeNewReservationOpen){renderNewReservationForm();return}
-  screen.innerHTML='<h2>Locations</h2><button type="button" id="location-create" class="logout" style="display:block;width:100%;margin:0 0 16px">+ Nouvelle réservation</button><button type="button" class="logout" id="delivery-app-open">Demandes de livraison</button><p class="muted">Réservations en cours et à venir · lecture seule</p><div class="panel"><label for="location-filter"><b>Afficher</b></label> <select id="location-filter" style="padding:10px;max-width:100%;border:1px solid #b4c9d5;border-radius:8px"><option value="actives">En cours et à venir</option><option value="pending">En attente de paiement ('+locationsData.filter(pending).length+')</option><option value="expired">Expirées ('+locationsData.filter(expired).length+')</option><option value="toutes">Toutes (hors tests)</option><option value="tests">Réservations de test</option></select></div>'+(rows.length?rows.map(r=>{const cl=Array.isArray(r.client)?r.client[0]:r.client;const name=[cl?.prenom,cl?.nom].filter(Boolean).join(' ')||'Client non renseigné';const gear=(r.reservation_items||[]).map(i=>String(i.quantite||1)+' × '+(Array.isArray(i.produit)?i.produit[0]?.nom:i.produit?.nom||'Matériel')).join(', ');const euro=Number.isFinite(Number(r.total))?new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(r.total)):'Montant non renseigné';return '<section class="panel" '+(r.id===focusId?'data-focused-reservation="true" style="border:2px solid #0a537a"':'')+'><h3>'+escLocation(name)+'</h3><p class="muted">'+escLocation(frenchBookingDate(r.date_retrait))+' → '+escLocation(frenchBookingDate(r.date_retour))+'</p><p>'+escLocation(gear||'Matériel non renseigné')+'</p><div class="item"><b>'+escLocation(locationStatus(r))+'</b><span>'+escLocation(euro)+'</span></div>'+(pending(r)||expired(r)?'':renderEdlProgress(r))+'<details><summary>Voir les détails</summary><p><b>Matériel et tailles</b></p>'+ (r.reservation_items||[]).map(i=>{const nom=Array.isArray(i.produit)?i.produit[0]?.nom:i.produit?.nom;const sizes=Object.entries(i.details?.sizes||{}).filter(([,v])=>v).map(([k,v])=>({'palmes':'Palmes','masque-tuba':'Masque-tuba','easybreath':'Easybreath'}[k]||k)+' : '+v).join(' · ');return '<p>'+escLocation((i.quantite||1)+' × '+(nom||'Matériel'))+(sizes?'<br><span class="muted">'+escLocation(sizes)+'</span>':'')+'</p>'}).join('')+'<p><b>Coordonnées client</b><br>Téléphone : '+escLocation(cl?.telephone||'Non renseigné')+'<br>E-mail : '+escLocation(cl?.email||'Non renseigné')+'</p><p>Départ : '+appointment(r.date_retrait,r.heure_retrait)+'</p><p>Retour : '+appointment(r.date_retour,r.heure_retour)+'</p><p>Paiement : '+escLocation(r.paiement_confirme_at?'Confirmé':'Non confirmé')+'</p><p>Référence : '+escLocation(r.id)+'</p>'+(r.mode_test&&r.statut==='confirmee'&&!r.stancer_payment_intent_id?'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="logout" data-test-action="encaisser" data-reservation="'+escLocation(r.id)+'" '+(r.paiement_confirme_at?'disabled':'')+'>Marquer encaissée (TEST)</button><button type="button" class="logout" data-test-action="annuler" data-reservation="'+escLocation(r.id)+'" '+(r.paiement_confirme_at||r.retour_effectif_at?'disabled':'')+'>Annuler (TEST)</button></div>':'')+'</details></section>'}).join(''):'<div class="panel"><p class="muted">Aucune réservation pour ce filtre.</p></div>')+'<button id="location-refresh" class="logout">Actualiser</button>';
+  const chips=[['actives','À venir'],['pending','À payer ('+locationsData.filter(pending).length+')'],['expired','Expirées ('+locationsData.filter(expired).length+')'],['toutes','Toutes'],['tests','Tests']].map(([v,t])=>'<button type="button" data-filter="'+v+'" aria-pressed="'+(locationsFilter===v)+'">'+t+'</button>').join('');
+  screen.innerHTML='<h2>Locations</h2><button type="button" id="location-create" class="primary wide">+ Nouvelle réservation</button><button type="button" class="row" id="delivery-app-open">Demandes de livraison <span aria-hidden="true">›</span></button><div class="tools" id="location-filter" role="group" aria-label="Filtrer">'+chips+'</div>'+(rows.length?rows.map(r=>{const cl=Array.isArray(r.client)?r.client[0]:r.client;const name=[cl?.prenom,cl?.nom].filter(Boolean).join(' ')||'Client non renseigné';const gear=(r.reservation_items||[]).map(i=>String(i.quantite||1)+' × '+(Array.isArray(i.produit)?i.produit[0]?.nom:i.produit?.nom||'Matériel')).join(', ');const euro=Number.isFinite(Number(r.total))?new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(r.total)):'Montant non renseigné';return '<section class="panel" '+(r.id===focusId?'data-focused-reservation="true" style="border:2px solid #0a537a"':'')+'><h3>'+escLocation(name)+'</h3><p class="muted">'+escLocation(frenchBookingDate(r.date_retrait))+' → '+escLocation(frenchBookingDate(r.date_retour))+'</p><p>'+escLocation(gear||'Matériel non renseigné')+'</p><div class="item"><span class="pill">'+escLocation(locationStatus(r))+'</span><b>'+escLocation(euro)+'</b></div>'+(pending(r)||expired(r)?'':renderEdlProgress(r))+'<details><summary>Voir les détails</summary><p><b>Matériel et tailles</b></p>'+ (r.reservation_items||[]).map(i=>{const nom=Array.isArray(i.produit)?i.produit[0]?.nom:i.produit?.nom;const sizes=Object.entries(i.details?.sizes||{}).filter(([,v])=>v).map(([k,v])=>({'palmes':'Palmes','masque-tuba':'Masque-tuba','easybreath':'Easybreath'}[k]||k)+' : '+v).join(' · ');return '<p>'+escLocation((i.quantite||1)+' × '+(nom||'Matériel'))+(sizes?'<br><span class="muted">'+escLocation(sizes)+'</span>':'')+'</p>'}).join('')+'<p><b>Coordonnées client</b><br>Téléphone : '+escLocation(cl?.telephone||'Non renseigné')+'<br>E-mail : '+escLocation(cl?.email||'Non renseigné')+'</p><p>Départ : '+appointment(r.date_retrait,r.heure_retrait)+'</p><p>Retour : '+appointment(r.date_retour,r.heure_retour)+'</p><p>Paiement : '+escLocation(r.paiement_confirme_at?'Confirmé':'Non confirmé')+'</p><p>Référence : '+escLocation(r.id)+'</p>'+(r.mode_test&&r.statut==='confirmee'&&!r.stancer_payment_intent_id?'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="logout" data-test-action="encaisser" data-reservation="'+escLocation(r.id)+'" '+(r.paiement_confirme_at?'disabled':'')+'>Marquer encaissée (TEST)</button><button type="button" class="logout" data-test-action="annuler" data-reservation="'+escLocation(r.id)+'" '+(r.paiement_confirme_at||r.retour_effectif_at?'disabled':'')+'>Annuler (TEST)</button></div>':'')+'</details></section>'}).join(''):'<div class="empty">Aucune réservation ici.</div>')+'<button type="button" id="location-refresh" class="ghost wide">Actualiser</button>';
   for(const button of screen.querySelectorAll('[data-edl-reservation]')){
    button.addEventListener('click',()=>openEdl(button.dataset.edlReservation,button.dataset.edlStage));
   }
   document.getElementById('delivery-app-open').onclick=loadDeliveryRequests;
   document.getElementById('location-create').onclick=()=>{window.maloeNewReservationOpen=true;renderNewReservationForm()};
   for(const btn of screen.querySelectorAll('[data-test-action]'))btn.onclick=async()=>{const action=btn.dataset.testAction,id=btn.dataset.reservation;if(!confirm(action==='annuler'?'Annuler cette réservation TEST et libérer le stock ?':'Marquer cette réservation TEST comme encaissée ?'))return;btn.disabled=true;try{const {error}=await client.rpc('admin_manage_test_reservation',{p_reservation_id:id,p_action:action});if(error)throw error;await loadLocations()}catch(e){alert('Action refusée : '+e.message);btn.disabled=false}};
-  document.getElementById('location-filter').value=locationsFilter;
-  document.getElementById('location-filter').onchange=e=>{window.maloeSelectedReservation=null;locationsFilter=e.target.value;renderLocations()};
+  for(const b of screen.querySelectorAll('[data-filter]'))b.onclick=()=>{window.maloeSelectedReservation=null;locationsFilter=b.dataset.filter;renderLocations()};
   document.getElementById('location-refresh').onclick=()=>loadLocations();
  }
  function locationsVisible(){
@@ -550,10 +593,14 @@ if('serviceWorker' in navigator){
    const items=[];
    for(let i=0;i<10000;i+=500){const {data,error}=await client.from('materiels').select('id,code,nom,stock,actif,famille_code,taille').order('nom').order('id').range(i,i+499);if(error)throw error;items.push(...data);if(data.length<500)break;if(i===9500)throw Error('Limite de lecture atteinte')}
    if(ticket!==window.maloeStockTicket||view.hidden||!document.querySelector('[data-page="stock"][aria-current="page"]'))return;
-   const families=new Map();
-   for(const item of items){const family=item.famille_code||'Autres';if(!families.has(family))families.set(family,[]);families.get(family).push(item)}
-   const count=items.reduce((n,x)=>n+Math.max(0,Number(x.stock)||0),0);
-   screen.innerHTML='<h2>Stock et matériel</h2><div class="cards"><div class="card"><strong>'+items.length+'</strong><small>Références matérielles</small></div><div class="card"><strong>'+count+'</strong><small>Unités enregistrées</small></div></div><div class="notice" style="margin-top:16px">Quantités enregistrées dans Supabase, pas disponibilités à une date donnée. Les réservations en cours ne sont pas déduites ici.</div>'+(items.length?[...families].sort((a,b)=>a[0].localeCompare(b[0])).map(([family,rows])=>'<section class="panel"><h3>'+escapeStock(family)+'</h3>'+rows.map(m=>'<div class="item"><div><b>'+escapeStock(m.nom||m.code||'Matériel')+'</b>'+(m.taille?'<div class="muted">Taille '+escapeStock(m.taille)+'</div>':'')+(!m.actif?'<div class="muted">Inactif</div>':'')+'</div><span>'+escapeStock(m.stock??0)+' unité(s)</span></div>').join('')+'</section>').join(''):'<section class="panel"><p class="muted">Aucun matériel enregistré.</p></section>')+'<button id="stock-refresh" class="logout">Actualiser</button><p class="muted">Lecture seule : aucun stock ne peut être modifié ici.</p>';
+   const labels={'palmes':'Palmes','easybreath':'Easybreath','masque-tuba':'Masque et tuba'};
+   const families=new Map(),singles=[];
+   for(const item of items){if(!item.taille){singles.push(item);continue}const f=item.famille_code||'Autres';if(!families.has(f))families.set(f,[]);families.get(f).push(item)}
+   const qty=m=>Math.max(0,Number(m.stock)||0);
+   const order=['XS','S','S/M','M','M/L','L','XL'],rank=t=>order.includes(t)?order.indexOf(t):99;
+   const groups=[...families].sort((a,b)=>a[0].localeCompare(b[0])).map(([f,rows])=>'<section class="panel"><h3>'+escapeStock(labels[f]||f)+'</h3><div class="sizes">'+rows.sort((a,b)=>rank(a.taille)-rank(b.taille)||String(a.taille).localeCompare(String(b.taille))).map(m=>'<div class="'+(qty(m)?'':'none')+'"><b>'+qty(m)+'</b>'+escapeStock(m.taille)+(m.actif?'':'<br>inactif')+'</div>').join('')+'</div></section>').join('');
+   const others=singles.length?'<section class="panel">'+singles.map(m=>'<div class="item'+(qty(m)?'':' none')+'"><b>'+escapeStock(m.nom||m.code||'Matériel')+(m.actif?'':' (inactif)')+'</b><b>'+qty(m)+'</b></div>').join('')+'</section>':'';
+   screen.innerHTML='<h2>Stock</h2><p class="sub">Total possédé, réservations non déduites</p>'+(items.length?groups+others:'<div class="empty">Aucun matériel enregistré.</div>')+'<button type="button" id="stock-refresh" class="ghost wide">Actualiser</button>';
    document.getElementById('stock-refresh').onclick=loadStock;
   }catch(e){if(ticket!==window.maloeStockTicket||view.hidden)return;screen.innerHTML='<h2>Stock et matériel</h2><div class="notice">Impossible de charger les stocks. Aucune quantité fictive n’est affichée.</div><button id="stock-retry" class="logout">Réessayer</button>';document.getElementById('stock-retry').onclick=loadStock}
  }
