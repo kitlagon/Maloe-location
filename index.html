@@ -137,13 +137,13 @@
     </div>
       <div class="family-offers-column">
       <article class="family-feature" aria-labelledby="family-feature-title">
-        <div class="family-feature-photos" aria-hidden="true">
+        <a class="family-feature-photos" href="/produits/pack-famille-plage-lagon/" aria-label="Voir la fiche du Pack Famille Plage et Lagon">
           <img src="/images/kits/parasol.jpg" alt="">
           <img src="/images/kits/glaciere.jpg" alt="">
           <img src="/images/kits/pmt.jpg" alt="">
-        </div>
+        </a>
         <div>
-          <h2 id="family-feature-title">Pack Famille Plage &amp; Lagon</h2>
+          <h2 id="family-feature-title"><a href="/produits/pack-famille-plage-lagon/" style="color:inherit">Pack Famille Plage &amp; Lagon</a></h2>
           <p>Un parasol, une glacière et 2 kits snorkeling au choix.</p>
           <p><strong data-family-price>38,70 € pour 1 jour</strong></p>
           <p><strong>Remise de 10 % déjà incluse dans le prix du pack.</strong></p>
@@ -410,8 +410,8 @@
         ' <span style="font-family:\'Work Sans\',sans-serif;font-size:0.78rem;color:var(--ink-soft);font-weight:400;">— ' + group.note + '</span></div><div class="product-grid">';
       if (group.items.some(item => item.id === "parasol")) {
         html += '<article class="product-card family-catalogue-card">' +
-          '<img class="product-image" src="/images/kits/parasol.jpg" alt="">' +
-          '<h3 class="product-name">Pack Famille Plage &amp; Lagon</h3>' +
+          '<a class="product-detail-link" href="/produits/pack-famille-plage-lagon/" aria-label="Voir la fiche du Pack Famille Plage et Lagon"><img class="product-image" src="/images/kits/parasol.jpg" alt="Pack Famille Plage et Lagon"></a>' +
+          '<h3 class="product-name"><a href="/produits/pack-famille-plage-lagon/" style="color:inherit">Pack Famille Plage &amp; Lagon</a></h3>' +
           '<p class="product-desc">Parasol, glacière et 2 kits snorkeling au choix.</p>' +
           '<strong>' + familyPriceText() + '</strong>' +
           '<p>−10 % aussi sur tous les kits ajoutés au pack.</p>' +
