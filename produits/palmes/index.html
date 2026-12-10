@@ -12,6 +12,47 @@
   <link rel="stylesheet" href="/styles/home-redesign.css">
   <link rel="stylesheet" href="/styles/product-detail.css">
   <script type="module" src="/produits/product-detail.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://maloe-location.re/produits/palmes/#service",
+      "name": "Location de palmes à l’Ermitage",
+      "description": "Louez vos palmes de snorkeling pour découvrir le lagon de l’Ermitage. Choisissez votre pointure et réservez en ligne pour vos vacances à La Réunion.",
+      "url": "https://maloe-location.re/produits/palmes/",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://maloe-location.re/#organisation",
+        "name": "Maloé Location",
+        "url": "https://maloe-location.re/"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "L’Ermitage-les-Bains, La Réunion"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Catalogue",
+          "item": "https://maloe-location.re/#catalogue"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Palmes seules",
+          "item": "https://maloe-location.re/produits/palmes/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body data-product="palmes">
   <a class="skip-link" href="#main">Aller au contenu</a>
