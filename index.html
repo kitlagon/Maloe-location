@@ -50,6 +50,18 @@
   ]
 }
 </script>
+<style>
+#faq { background: #fff; padding: 48px 0; }
+#faq .maloe-faq { max-width: 820px; margin: 0 auto; }
+#faq details { border: 1px solid #b6d6df; border-radius: 12px; margin: 0 0 10px; background: #fff; }
+#faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; color: var(--lagoon-deep, #176780); font-weight: 600; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary::after { content: "+"; font-size: 1.35rem; flex-shrink: 0; }
+#faq details[open] summary::after { content: "−"; }
+#faq summary:focus-visible { outline: 2px solid #147e98; outline-offset: -3px; border-radius: 12px; }
+#faq details p { padding: 0 16px 16px; margin: 0; line-height: 1.6; }
+#faq .faq-contact { text-align: center; margin-top: 24px; overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -192,6 +204,22 @@
           <h3>Modification</h3>
           <p>Changement de date sans frais si la nouvelle réservation est de même durée.</p>
         </div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-title">Questions fréquentes</h2><p>Tout savoir avant de profiter du lagon.</p></div>
+      <div class="maloe-faq">
+        <details><summary>Où louer du matériel de plage et de snorkeling à La Réunion ?</summary><p>Maloé Location vous propose des palmes, masques, tubas, parasols et glacières à la location, à proximité du lagon de l’Ermitage, à Saint-Gilles-les-Bains.</p></details>
+        <details><summary>Où récupérer mon matériel ?</summary><p>Le retrait et le retour s’effectuent sur rendez-vous, rue des Maldives, à proximité du centre équestre de l’Ermitage.</p></details>
+        <details><summary>Puis-je récupérer mon matériel la veille ?</summary><p>Oui ! Récupérez votre matériel dès 17h30 la veille, sans supplément, sous réserve de disponibilité.</p></details>
+        <details><summary>Proposez-vous la livraison ?</summary><p>Oui, la livraison et la récupération du matériel sont proposées dès 10 €, pour un panier de location d’au moins 30 €. Le tarif et les créneaux sont confirmés avant le paiement.</p></details>
+        <details><summary>Comment régler ma réservation ?</summary><p>Le règlement s’effectue en ligne par carte bancaire lors de la réservation.</p></details>
+        <details><summary>Comment fonctionne la caution ?</summary><p>Une caution est demandée lors du retrait du matériel, par chèque ou en espèces. Son montant dépend des équipements loués.</p></details>
+        <details><summary>Quels sont les avantages du Pack Famille ?</summary><p>Le <a href="/produits/pack-famille-plage-lagon/">Pack Famille Plage &amp; Lagon</a> comprend un parasol, une glacière et deux kits snorkeling au choix, avec une remise de 10 %. Cette remise s’applique également aux kits snorkeling supplémentaires ajoutés au pack.</p></details>
+        <details><summary>Puis-je modifier ou annuler ma réservation ?</summary><p>Un changement de dates sans frais est possible pour une réservation de même durée, sous réserve de disponibilité. Les conditions de remboursement en cas d’annulation sont détaillées dans nos <a href="/cgv.html">conditions générales de vente</a>.</p></details>
+        <p class="faq-contact">Vous avez une autre question ? <a href="mailto:contact@maloe-location.re">contact@maloe-location.re</a></p>
       </div>
     </div>
   </section>
