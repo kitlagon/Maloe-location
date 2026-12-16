@@ -45,7 +45,7 @@ body:has(#edl-dialog[open]){overflow:hidden}
 .location-edl dt{font-weight:700}.location-edl dd{margin:2px 0 0;font-size:13px;color:var(--soft)}.location-edl dd[data-done]{color:#176048;font-weight:700}
 .location-edl .logout{width:100%;margin:10px 0 0}
 .week button::after{display:none!important}.week button.past b{text-decoration:line-through;color:#89979a}.week button.past[aria-pressed=true] b{color:#d5edf7}.day-counts{display:flex;justify-content:center;gap:2px;min-height:17px;margin-top:3px}.day-out,.day-back{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 2px;border-radius:20px;color:white;font-size:10px;font-weight:800}.day-out{background:#16865c}.day-back{background:#b85b20}.day-legend{display:flex;justify-content:center;gap:16px;margin-top:8px;font-size:12px;color:var(--soft)}.day-legend i{min-width:9px;width:9px;height:9px;padding:0}.nav button{position:relative}.delivery-badge{position:absolute;top:0;right:12%;background:#b85b20;color:white;border-radius:20px;min-width:18px;padding:2px 4px;font-size:11px}#delivery-home .row{background:var(--bg);font-size:14px}</style></head><body>
-<header><div class="top"><img src="../images/logo-hero.webp" alt=""><div><h1>Maloé Gestion</h1><p>Version <span id="app-version">2.1</span></p></div></div></header>
+<header><div class="top"><img src="../images/logo-hero.webp" alt=""><div><h1>Maloé Gestion</h1><p>Version <span id="app-version">2.2</span></p></div></div></header>
 <div class="update-notice" id="app-update" hidden role="status">Une mise à jour de Maloé Gestion est disponible. <a id="app-update-link">Ouvrir la nouvelle version</a></div>
 <section class="auth" id="auth-panel"><h2>Connexion administrateur</h2><p class="muted">Accès réservé au gestionnaire de Maloé Location.</p><form id="auth-form"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="username" required><label for="auth-password">Mot de passe</label><input id="auth-password" type="password" autocomplete="current-password" required><button type="submit">Se connecter</button></form><p id="auth-status" role="status"></p></section><main id="view" aria-live="polite" hidden><div id="dashboard-screen"></div></main>
 <nav class="nav" aria-label="Navigation de l'application" hidden>
@@ -65,7 +65,7 @@ accueil:`<h2>Aujourd’hui</h2><p class="muted">Chargement…</p>`,
 planning:`<h2>Planning</h2><p class="muted">Chargement…</p>`,
 locations:`<h2>Locations</h2><p class="muted">Chargement…</p>`,
 stock:`<h2>Stock</h2><p class="muted">Chargement…</p>`,
-plus:`<h2>Plus</h2><button type="button" class="row" onclick="window.maloePromoEditor()">Codes promo <span aria-hidden="true">›</span></button><section class="panel"><h3>Alertes sur ce téléphone</h3><p class="muted">Active les alertes automatiques sur ce téléphone.</p><button type="button" class="wide primary" onclick="window.maloeSubscribePush()">Activer les alertes automatiques</button><button type="button" class="wide" onclick="window.maloeTestNotification()">Tester les notifications Android</button><p id="maloe-notif-status" role="status" class="muted"></p></section><section class="panel muted"><div class="item">Statistiques <span>Bientôt</span></div><div class="item">Factures <span>Bientôt</span></div><div class="item">Paramètres <span>Bientôt</span></div></section><button type="button" id="logout" class="wide">Se déconnecter</button><p class="muted" data-version></p>`
+plus:`<h2>Plus</h2><button type="button" class="row" onclick="window.maloePromoEditor()">Codes promo <span aria-hidden="true">›</span></button><section class="panel"><h3>Alertes sur ce téléphone</h3><p class="muted">Active les alertes automatiques sur ce téléphone.</p><button type="button" id="maloe-push-toggle" class="wide" role="switch" aria-checked="false" disabled onclick="window.maloeTogglePush()">Vérification…</button><button type="button" class="wide" onclick="window.maloeTestNotification()">Tester les notifications Android</button><p id="maloe-notif-status" role="status" class="muted"></p></section><section class="panel muted"><div class="item">Statistiques <span>Bientôt</span></div><div class="item">Factures <span>Bientôt</span></div><div class="item">Paramètres <span>Bientôt</span></div></section><button type="button" id="logout" class="wide">Se déconnecter</button><p class="muted" data-version></p>`
 };
 async function maloeTestNotification(){
  const msg=document.getElementById('maloe-notif-status');
@@ -80,7 +80,7 @@ async function maloeTestNotification(){
  }catch(e){say('Test impossible : '+(e?.message||'erreur inconnue'))}
 }
 window.maloeTestNotification=maloeTestNotification;
-function show(page){if(!Object.hasOwn(screens,page))return;document.getElementById('dashboard-screen').innerHTML=screens[page];const v=document.querySelector('#dashboard-screen [data-version]');if(v)v.textContent='Version '+document.getElementById('app-version').textContent;window.scrollTo(0,0);document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
+function show(page){if(!Object.hasOwn(screens,page))return;document.getElementById('dashboard-screen').innerHTML=screens[page];const v=document.querySelector('#dashboard-screen [data-version]');if(v)v.textContent='Version '+document.getElementById('app-version').textContent;if(page==='plus')window.maloeRefreshPush?.();window.scrollTo(0,0);document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{window.maloeSelectedReservation=null;show(b.dataset.page);if(b.dataset.page==='accueil'&&window.refreshMaloeDashboard)window.refreshMaloeDashboard();if(b.dataset.page==='planning'&&window.refreshMaloePlanning)window.refreshMaloePlanning();if(b.dataset.page==='locations'&&window.refreshMaloeLocations)window.refreshMaloeLocations();if(b.dataset.page==='stock'&&window.refreshMaloeStock)window.refreshMaloeStock()}));show('accueil');
 
 async function appNotificationRegistration(){
@@ -171,7 +171,7 @@ document.addEventListener('visibilitychange',()=>{
    const b64=key.replace(/-/g,'+').replace(/_/g,'/');
    const bytes=Uint8Array.from(atob(b64+'='.repeat((4-b64.length%4)%4)),c=>c.charCodeAt(0));
    let sub=await registration.pushManager.getSubscription();
-   if(sub){const existing=new Uint8Array(sub.options.applicationServerKey||[]);if(existing.length!==bytes.length||existing.some((v,i)=>v!==bytes[i])){await sub.unsubscribe();sub=null}}
+   if(sub){await sub.unsubscribe();sub=null}
    if(!sub)sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
    const json=sub.toJSON();
    const {error}=await client.from('admin_push_subscriptions').upsert({user_id:user.user.id,endpoint:sub.endpoint,p256dh:json.keys.p256dh,auth_secret:json.keys.auth,updated_at:new Date().toISOString()},{onConflict:'endpoint'});
@@ -180,6 +180,32 @@ document.addEventListener('visibilitychange',()=>{
   }catch(e){say('Activation impossible : '+(e?.message||'erreur inconnue'))}
  }
  window.maloeSubscribePush=subscribeMaloePush;
+ async function refreshPush(){
+  const b=document.getElementById('maloe-push-toggle');if(!b)return;
+  b.disabled=true;
+  try{
+   const reg=await appNotificationRegistration();const sub=await reg.pushManager.getSubscription();
+   let active=false;
+   if(sub&&Notification.permission==='granted'){
+    const {data,error}=await client.from('admin_push_subscriptions').select('id').eq('endpoint',sub.endpoint).maybeSingle();if(error)throw error;active=!!data;
+   }
+   b.setAttribute('aria-checked',String(active));b.textContent=active?'ON — Notifications activées':'OFF — Notifications désactivées';b.style.background=active?'#0b5563':'#eeeae1';b.style.color=active?'#fff':'#12323a';b.disabled=false;
+  }catch(e){b.textContent='Réessayer la vérification';b.dataset.retry='1';b.disabled=false;}
+ }
+ window.maloeRefreshPush=refreshPush;
+ window.maloeTogglePush=async()=>{
+  const b=document.getElementById('maloe-push-toggle');if(!b||b.disabled)return;
+  if(b.dataset.retry){delete b.dataset.retry;await refreshPush();return;}
+  b.disabled=true;
+  try{
+   if(b.getAttribute('aria-checked')==='true'){
+    const reg=await appNotificationRegistration();const sub=await reg.pushManager.getSubscription();
+    if(sub){const {error}=await client.from('admin_push_subscriptions').delete().eq('endpoint',sub.endpoint);if(error)throw error;await sub.unsubscribe();}
+    document.getElementById('maloe-notif-status').textContent='Alertes désactivées sur ce téléphone.';
+   }else await subscribeMaloePush();
+  }catch(e){document.getElementById('maloe-notif-status').textContent='Modification impossible : '+e.message;}
+  finally{await refreshPush();}
+ };
  const edlDialog=document.getElementById('edl-dialog');
  const edlFrame=document.getElementById('edl-frame');
 
